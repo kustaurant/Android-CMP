@@ -218,7 +218,7 @@ fun DrawRouletteSection(
                     .noRippleClickable { onCardClick() }
             ) {
                 DrawRestaurantCard(
-                    item = items[targetIndex],
+                    resource = preloadedResources[targetIndex],
                     modifier = Modifier.fillMaxSize()
                 )
             }
@@ -250,7 +250,7 @@ private fun DrawPanoramaCard(
 
 @Composable
 private fun DrawRestaurantCard(
-    item: DrawRestaurant,
+    resource: Resource<Painter>?,
     modifier: Modifier = Modifier,
 ) {
     Box(
@@ -263,9 +263,7 @@ private fun DrawRestaurantCard(
             )
     ) {
         DrawRestaurantImage(
-            resource = item.restaurantImgUrl
-                .takeIf { it.isNotBlank() }
-                ?.let { asyncPainterResource(it) },
+            resource = resource,
             modifier = Modifier.fillMaxSize()
         )
     }
